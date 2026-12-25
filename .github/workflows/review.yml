@@ -11,4 +11,4 @@ permissions:
 jobs:
   review:
     name: review
-    uses: action-pack/.github/.github/workflows/review.yml@master
+    uses: action-pack/.github/.github/workflows/review.yml@cfa248e019efffdb863cb4f267fb3ae759b546c3 # master, 25 Dec 2026
