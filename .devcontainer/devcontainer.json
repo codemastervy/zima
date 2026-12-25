@@ -12,5 +12,5 @@
     "onAutoForward": "ignore"
   }, 
   "dockerComposeFile": "codespaces.yml",
-  "initializeCommand": "docker system prune --all --force"
+  "initializeCommand": "[ -z \"$CODESPACES\" ] || docker system prune --all --force"
 }
