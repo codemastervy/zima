@@ -33,3 +33,13 @@ jobs:
           -
             name: Validate JSON and YML files
             uses: GrantBirki/json-yaml-validate@9dbc6e6ff950c53200156e8afbc16ef1355f1c8d # v5.0.1
+  install:
+    name: install script
+    runs-on: ubuntu-latest
+    steps:
+      -
+        name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      -
+        name: Test the install script
+        run: bash tests/test_install.sh
