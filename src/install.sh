@@ -156,6 +156,8 @@ configureDownload() {
 
   URL=$(jq -r '.browser_download_url // empty' <<< "$asset")
   SIZE=$(jq -r '.size // 0' <<< "$asset")
+  # GitHub's own fingerprint of the file; empty for very old uploads.
+  DIGEST=$(jq -r '.digest // empty' <<< "$asset")
 
   if [ -z "$URL" ]; then
     error "Failed to locate the ZimaOS ${VERSION} installer ISO."
@@ -168,6 +170,27 @@ configureDownload() {
   fi
 
   name="ZimaOS v${VERSION}"
+
+  return 0
+}
+
+verifyImage() {
+
+  local actual
+  local dest="$1"
+
+  if [[ "${DIGEST:-}" != "sha256:"* ]]; then
+    warn "no fingerprint is published for this image, so only its size was checked."
+    return 0
+  fi
+
+  info "Verifying image..."
+  actual=$(sha256sum "$dest" | cut -d' ' -f1) || return 1
+
+  if [[ "$actual" != "${DIGEST#sha256:}" ]]; then
+    error "The downloaded image does not match the fingerprint published on GitHub!"
+    return 1
+  fi
 
   return 0
 }
@@ -187,6 +210,11 @@ downloadImage() {
       "$base" \
       "$name" \
       "$SIZE"; then
+    exit 60
+  fi
+
+  if ! verifyImage "$dest"; then
+    rm -f "$dest"
     exit 60
   fi
 
